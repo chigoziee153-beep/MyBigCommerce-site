@@ -1,46 +1,38 @@
-# TAC-USA 2026
+# TAC-USA · BigCommerce storefront
 
-BigCommerce Stencil theme for TAC-USA 2026 (development / staging).
+A technology catalogue built with **BigCommerce Stencil, Handlebars, CSS and JavaScript**. Shoppers can start with a product category or browse by manufacturer. Store editors can rearrange homepage promotions in Page Builder.
 
-- Homepage merchandising: **Page Builder** custom widgets (field-editable)
-- Header / pills / footer: Theme Editor
-- Makeswift: **off**
-- Catalog: live PLP / PDP / search
-  
-Theme: TAC-USA 2026 · Blank · v1.0.0  
+[View the storefront walkthrough](https://chigozieportfolio.com.ng/projects/tac-usa/) · [Desktop preview](meta/desktop.jpg) · [Mobile preview](meta/mobile.jpg)
 
-## Commands
+<p align="center">
+  <img width="54%" src="meta/desktop.jpg" alt="TAC-USA desktop storefront with category navigation and product promotions">
+  <img width="22%" src="meta/mobile.jpg" alt="Mobile storefront with a compact header and product carousel">
+</p>
 
-```bash
-npm run check              # stencil bundle (required validation)
-npm run check:layout       # static homepage width/gutter/promo protected-layout assertions
-npm run bundle             # produce TAC-USA 2026-*.zip locally (gitignored)
-npm run push               # upload + activate TAC-USA 2026 on staging channel 1
-npm run push:source        # upload + activate same theme on SOURCE (TAC test) store
-npm run migrate:homepage-to-source  # copy homepage PB templates/widgets staging → SOURCE
-npm run seed:page-builder  # re-seed homepage Page Builder widgets (API)
-npm run update:lower-merch # non-destructive replace of lower homepage merch rows only
-npm start                  # local Stencil preview
-```
+## What can the store team change?
 
-Requires Stencil CLI plus gitignored config.stencil.json and secrets.stencil.json.  
-Staging↔SOURCE handoff notes: [docs/MIGRATE-STAGING-TO-SOURCE.md](docs/MIGRATE-STAGING-TO-SOURCE.md).
+The homepage separates promotions that change frequently from the navigation and layout shared across the store. That lets an editor reorder a promotional row without changing the header on every product page.
 
-There is no headless browser / CI layout suite in this repository yet. `check:layout` asserts theme source anchors only; rendered desktop/mobile review is still required for protected homepage changes.
+| Store task | Where it happens | Source |
+| --- | --- | --- |
+| Add, hide or reorder homepage widgets | Page Builder, in the `pb_home` region | [Homepage template](templates/pages/home.html) |
+| Adjust shared header and footer settings | Theme Editor | [Settings schema](schema.json) and [defaults](config.json) |
+| Browse by category or manufacturer | Storefront navigation | [Category menu](templates/components/common/category-mega-items.html) and [brand catalogue](templates/components/common/tac-brand-catalog.html) |
+| Search and inspect product details | BigCommerce catalogue | [Search](templates/pages/search.html), [category](templates/pages/category.html) and [product](templates/pages/product.html) templates |
 
-## Documentation
+## Follow a homepage promotion through the code
 
-**Mandatory visual rules:** [docs/STYLE-GUIDE.md](docs/STYLE-GUIDE.md) (also enforced via always-applied Cursor rule + [AGENTS.md](AGENTS.md)).
+1. Start in the [base layout](templates/layout/base.html) to see where shared page elements are assembled.
+2. Find `pb_home` in the [homepage template](templates/pages/home.html). BigCommerce inserts the configured widgets here.
+3. Search for `initPromoCarousels` in [theme.js](assets/js/theme.js) to see how a promotional rail adapts to the viewport.
+4. Compare the desktop and mobile previews above. Check the spacing around the rail and how much of the next product is visible.
 
-**User guides (start here):** [docs/guides/README.md](docs/guides/README.md)
+## Preview with a development store
 
-| Guide | Topic |
-| --- | --- |
-| [Homepage map](docs/guides/HOMEPAGE-MAP.md) | Each homepage section + content source |
-| [Category URLs](docs/guides/CATEGORY-URLS.md) | Whether/how to rename paths like `/categories/computers-accessories/` |
-| [Media](docs/guides/MEDIA.md) | Placeholder vs needed photography |
-| [Theme architecture](docs/guides/THEME-ARCHITECTURE.md) | How the Stencil theme is built |
-| [BigCommerce updates](docs/guides/BIGCOMMERCE-UPDATES.md) | How Ann/devs edit in CP |
-| [Review checklist](docs/guides/REVIEW-CHECKLIST.md) | Clickable staging URLs to review |
+This repository contains the theme source for a test storefront. Product data, widget placements and store credentials are separate. A fresh store will look different until those are configured.
 
-Shorter handover stubs: [docs/HANDOVER.md](docs/HANDOVER.md), [docs/EDITING-STOREFRONT.md](docs/EDITING-STOREFRONT.md), [docs/PAGE-BUILDER.md](docs/PAGE-BUILDER.md).
+For a local preview, use a compatible Node.js environment and the BigCommerce Stencil CLI. In an authorised development store setup, initialise your local configuration with `stencil init`, then run `npm start` from the theme root. Keep local configuration and access tokens out of Git.
+
+**Public repository limits.** Several commands in [package.json](package.json) reference a `scripts/` directory that is absent from this snapshot. The custom checks, bundling, migration and deployment commands depend on those files. Review the rendered storefront at desktop and mobile widths before shipping changes.
+
+[Maduba Chigozie Emmanuel](https://chigozieportfolio.com.ng/) · [Discuss a storefront project](https://chigozieportfolio.com.ng/contact/)
